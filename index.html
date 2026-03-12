@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Creativo | Logo Animado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #1a1a1a; scroll-behavior: smooth; color: white; overflow-x: hidden; }
+        h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        /* --- ESTILOS LOGO ANIMADO LOOP --- */
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+            min-height: 400px;
+        }
+
+        .logo-svg {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            transform: translateZ(0);
+        }
+
+        #fills path, #fills circle, #fills rect {
+            opacity: 0;
+        }
+
+        /* --- LÓGICA DEL FLIP (Mantenida) --- */
+        .flip-card { perspective: 1000px; background-color: transparent; }
+        .flip-card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; flex-direction: column;
+            border-radius: 0.5rem;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full z-50 bg-[#1a1a1a]/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter uppercase">Studio<span class="text-red-600">.</span></div>
+            <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.2em] font-semibold">
+                <a href="#" class="hover:text-red-500 transition">Inicio</a>
+                <a href="#" class="hover:text-red-500 transition">Proyectos</a>
+                <a href="#" class="hover:text-red-500 transition">Portfolio</a>
+                <a href="#" class="hover:text-red-500 transition">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="h-28"></div>
+
+    <section class="logo-section">
+        <svg class="logo-svg" viewBox="0 0 800 384" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient cx="50%" cy="0%" fx="50%" fy="0%" r="50%" id="grad-blue">
+                    <stop stop-color="#329FFF" offset="0%"></stop>
+                    <stop stop-color="#206EFF" offset="100%"></stop>
+                </radialGradient>
+                <radialGradient cx="50%" cy="0%" fx="50%" fy="0%" r="50%" id="grad-red">
+                    <stop stop-color="#FF7894" offset="0%"></stop>
+                    <stop stop-color="#FF324A" offset="100%"></stop>
+                </radialGradient>
+                <radialGradient cx="50%" cy="0%" fx="50%" fy="0%" r="50%" id="grad-green">
+                    <stop stop-color="#5FFFD2" offset="0%"></stop>
+                    <stop stop-color="#31FFA6" offset="100%"></stop>
+                </radialGradient>
+            </defs>
+            <g id="lines" fill="none" stroke-width="2" stroke="#FDFDFD" transform="translate(120, 100)">
+                <path id="line-1" d="M64,32 C46,32 32,46 32,64 C32,81 46,96 64,96 L64,128 C28,128 0,99 0,64 C0,28 28,0 64,0 C99,0 128,28 128,64 L128,128 L96,128 L96,64"></path>
+                <path id="line-2" d="M224,64 C224,28 124,28 124,128"></path>
+                <path id="line-3" d="M352,64 C352,28 224,28 224,128"></path>
+            </g>
+            <g id="fills" transform="translate(120, 100)">
+                <path d="M64,32 C46.3,32 32,46.3 32,64 C32,81.6 46.3,96 64,96 L64,128 C28.6,128 0,99.3 0,64 C0,28.6 28.6,0 64,0 C99.3,0 128,28.6 128,64 L128,128 L96,128 L96,64 C96,46.3 81.6,32 64,32 Z" fill="url(#grad-blue)"></path>
+                <path d="M192,64 C192,46.3 177.6,32 160,32 C142.3,32 128,46.3 128,64 L128,128 L96,128 L96,64 C96,28.6 124.6,0 160,0 C195.3,0 224,28.6 224,64 L224,128 L192,128 L192,64" fill="url(#grad-red)"></path>
+                <path d="M416,64 C416,46.3 401.6,32 384,32 C366.3,32 352,46.3 352,64 L352,128 L320,128 L320,64 C320,28.6 348.6,0 384,0 C419.3,0 448,28.6 448,64 L448,128 L416,128 L416,64" fill="url(#grad-green)"></path>
+            </g>
+        </svg>
+        <p class="text-[10px] uppercase tracking-[0.4em] text-slate-500 mt-8">Identidad en movimiento</p>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flip-card aspect-[1.2/1]">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-[#be1121] p-8 justify-between overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60">
+                        <div class="relative z-10 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 my-auto">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h3 class="relative z-10 text-white text-2xl uppercase tracking-tighter">Redes Sociales</h3>
+                    </div>
+                    <div class="flip-card-back bg-[#111] border-2 border-red-600 p-10 justify-center">
+                        <h4 class="text-red-500 text-lg uppercase mb-4 tracking-tighter">Estrategia</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Gestión de comunidades y crecimiento orgánico medible.</p>
+                        <button class="mt-8 text-white border-b border-white w-fit pb-1 text-[10px] uppercase font-bold tracking-widest hover:text-red-500 transition">Saber más</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card aspect-[1.2/1]">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-[#1b8ba1] p-8 justify-between overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60">
+                        <div class="relative z-10 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 my-auto">
+                            <span class="text-white text-2xl font-bold font-mono">&lt;/&gt;</span>
+                        </div>
+                        <h3 class="relative z-10 text-white text-2xl uppercase tracking-tighter">Webs</h3>
+                    </div>
+                    <div class="flip-card-back bg-[#111] border-2 border-cyan-500 p-10 justify-center">
+                        <h4 class="text-cyan-400 text-lg uppercase mb-4 tracking-tighter">Desarrollo</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Sitios de alto rendimiento optimizados para la conversión.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card aspect-[1.2/1]">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-[#c59d1c] p-8 justify-between overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?auto=format&fit=crop&w=600&q=80" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60">
+                        <div class="relative z-10 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40 my-auto">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <h3 class="relative z-10 text-white text-2xl uppercase tracking-tighter">SEO</h3>
+                    </div>
+                    <div class="flip-card-back bg-[#111] border-2 border-yellow-500 p-10 justify-center">
+                        <h4 class="text-yellow-500 text-lg uppercase mb-4 tracking-tighter">Visibilidad</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Auditorías técnicas y posicionamiento en buscadores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Animación de Logo en Loop
+        function animateLogo() {
+            var timeline = anime.timeline({
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutQuart'
+            });
+
+            timeline
+            .add({
+                targets: '#lines path',
+                strokeDashoffset: [anime.setDashoffset, 0],
+                duration: 1500,
+                delay: anime.stagger(200)
+            })
+            .add({
+                targets: '#fills path',
+                opacity: [0, 1],
+                duration: 1000,
+                delay: anime.stagger(150),
+                offset: '-=500'
+            })
+            .add({
+                targets: '.logo-svg',
+                scale: [1, 1.05, 1],
+                duration: 2000
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', animateLogo);
+    </script>
+</body>
+</html>
